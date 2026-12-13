@@ -1,0 +1,58 @@
+aside nav:not(#sources){flex:none;display:grid;grid-template-columns:100%;margin:0;padding:0}
+aside nav:not(#sources) button,aside #sources button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;text-align:left;justify-items:start;padding:0 clamp(9px,1vw,16px);column-gap:12px;line-height:20px;white-space:nowrap;letter-spacing:0;font-weight:550;margin:1px 0}
+aside nav:not(#sources) button{height:clamp(30px,4.55vh,45px)}
+aside nav button svg,aside nav .mark{width:20px;height:20px;justify-self:center;stroke-width:1.75}
+aside nav button svg{transition:transform .18s ease}
+aside nav button:hover svg{transform:translateY(-1px)}
+aside nav button span{justify-self:end}
+aside .brand{padding:0 6px;gap:10px;font-size:clamp(15px,1.48vw,20px);height:clamp(58px,9vh,88px);flex:none;margin:0 0 5px}
+.brand img{width:36px;height:36px;flex:none}
+.brand.classic img{background:var(--pink);mask:url(marks/0.svg) center/contain no-repeat;object-position:90px}
+aside .label{margin-left:clamp(9px,1vw,16px)}
+aside #sources button{font-weight:450}
+#sources{min-height:44px}
+#tv svg{width:21px;height:21px;color:#c5bfce}
+@media(max-width:1110px){aside nav:not(#sources) button,aside #sources button{column-gap:9px;font-size:14px;padding:0 8px}aside #sources button{font-size:12px}.brand img{width:30px}}
+@media(max-height:710px){aside nav:not(#sources) button{height:30px;font-size:14px}aside .brand{height:52px;min-height:52px}}
+.brandPicker{margin:0 0 22px}
+.brandPicker .row{margin:0 0 12px;justify-content:space-between}
+.brandPicker .row button{color:var(--lit);font-size:14px}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.marks button{height:74px;background:#100e15;border:1px solid #342e3c;gap:9px}
+.marks button[aria-pressed=true],.marks button:hover{border-color:var(--pink);background:var(--soft)}
+.marks img{width:42px}
+#splash{--light:#ff328b;position:fixed;inset:0;z-index:101;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#220d22,#0e0911 48%,#07070b);display:grid;place-items:center}
+#splash.playing{animation:curtain 2.15s both}
+#splash .emblem,#splash .aura,.dust{position:absolute;top:44%;left:50%}
+.emblem{width:148px;height:148px;margin:-74px 0 0 -74px;display:grid;place-items:center}
+.emblem img{width:118px;height:118px;filter:drop-shadow(0 0 19px #ff22775c);animation:revealMark 1.94s both}
+#splash .aura{width:550px;height:550px;margin:-275px;background:radial-gradient(closest-side,#ff1d791f,transparent);animation:bloom 1.8s both}
+.arc{position:absolute;inset:-34px;border-radius:50%;background:conic-gradient(transparent 8%,#ff367a 39%,white 43%,transparent 43.4%,transparent 58%,#ff367a 90%,white 93%,transparent 93.4%);mask:radial-gradient(closest-side,transparent 97%,#000 99%);animation:sweep 1.19s cubic-bezier(.27,.64,.19,1) both}
+.arc.inner{inset:-10px;animation-direction:normal;animation-delay:.11s;scale:-1 1}
+#splash .word{position:absolute;top:calc(44% + 93px);display:flex;gap:9px;font:900 29px 'Segoe UI',sans-serif;color:white}
+.word span{animation:letter .58s cubic-bezier(.2,.8,.25,1) calc(.54s + var(--i)*.045s) both}
+.flare{position:absolute;width:420px;height:2px;box-shadow:0 0 13px #ff398866;background:linear-gradient(90deg,transparent,#ff4099,#fff,#ff4099,transparent);animation:flash .8s .34s both}
+.dust{width:3px;height:3px;border-radius:50%;background:#ff99ce;box-shadow:0 0 9px #ff4099;animation:sparkle 1.24s calc(.32s + var(--delay)) cubic-bezier(.14,.55,.39,1) both}
+@keyframes sparkle{0%{opacity:0;transform:rotate(var(--angle)) translateX(24px)}23%{opacity:.9}100%{opacity:0;transform:rotate(var(--angle)) translateX(var(--dist)) scale(.3)}}
+@keyframes curtain{0%,78%{opacity:1}100%{opacity:0;transform:scale(1.055);visibility:hidden}}
+@keyframes bloom{0%{opacity:0;transform:scale(.3)}38%{opacity:1}100%{opacity:.55;transform:scale(1.35)}}
+@keyframes sweep{0%{transform:rotate(-200deg) scale(1.6);opacity:0}32%{opacity:.9}78%{opacity:.46}100%{transform:rotate(155deg) scale(.8);opacity:0}}
+@keyframes revealMark{0%,12%{opacity:0;transform:scale(.42);clip-path:inset(0 0 100%)}35%{opacity:1;transform:scale(1.1);clip-path:inset(0)}55%,100%{opacity:1;transform:scale(1)}}
+@keyframes flash{0%{opacity:0;transform:scaleX(0)}30%{opacity:1}100%{opacity:0;transform:scaleX(1.8)}}
+@keyframes letter{from{opacity:0;transform:translateY(12px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+#logoBoard{position:fixed;inset:0;padding:5.2vw;z-index:500;display:flex;flex-direction:column;justify-content:center;gap:32px;background:#0d0c12;color:white}
+.boardTop,.boardBottom,.lockup,.scale,.proposal h2{display:flex;align-items:center}
+.boardTop{justify-content:space-between;font-size:17px;font-weight:600;letter-spacing:3px}
+.boardTop b{font-size:26px;font-weight:900;letter-spacing:2px}
+.boardTop span,.boardBottom{color:#aaa2b5}
+.boardGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.proposal{border:1px solid #312931;border-radius:24px;padding:2vw;background:radial-gradient(ellipse at 50% 38%,#311327,transparent 62%),#16141c}
+.proposal h2{font-size:26px;gap:14px}
+.proposal h2 span{color:#ff64ac;font-size:16px;letter-spacing:1px}
+.bigMark{display:block;width:15vw;height:15vw;margin:3vw auto;filter:drop-shadow(0 12px 24px #ff286822)}
+.lockup{justify-content:center;gap:10px;font-weight:900;letter-spacing:1px;font-size:21px}
+.lockup img{width:40px}
+.scale{gap:24px;justify-content:center;border-top:1px solid #312c3b;margin-top:27px;padding-top:24px}
+.scale div{border-radius:23%;background:linear-gradient(155deg,#29182a,#0b0a10);display:grid;place-items:center;outline:1px solid #ffffff0f}
+.scale img{width:90%}
+.boardBottom{justify-content:center;font-size:15px}
